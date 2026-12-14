@@ -105,3 +105,9 @@ coverage.xml
 
 # Snapshots de depuración de Playwright MCP
 .playwright-mcp/
+
+# Landing Page (React + Vite + Express)
+landing/node_modules/
+landing/dist/
+landing/.env
+landing/.env.local

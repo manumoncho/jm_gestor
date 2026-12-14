@@ -80,6 +80,29 @@ services:
       - app-network
     restart: unless-stopped
 
+  # Landing Page (React + Vite + API Express)
+  landing:
+    build:
+      context: ./landing
+      dockerfile: Dockerfile
+    container_name: sistema_ventas_landing
+    ports:
+      - "${LANDING_PORT:-3000}:3000"
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      UPLOADS_DIR: /app/uploads/products
+    volumes:
+      - ./public/uploads/products:/app/uploads/products:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
 volumes:
   db_data:
     driver: local
