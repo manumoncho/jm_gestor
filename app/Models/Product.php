@@ -155,6 +155,8 @@ class Product extends Model
             'precio_venta' => (float)$data['precio_venta'],
             'fecha_ingreso' => $data['fecha_ingreso'],
             'imagen' => $data['imagen'],
+            'oferta' => !empty($data['oferta']) ? 1 : 0,
+            'recargable' => !empty($data['recargable']) ? 1 : 0,
             'id_usuario' => $data['id_usuario'],
             'id_categoria' => $data['id_categoria'],
         ]);
@@ -180,6 +182,8 @@ class Product extends Model
             'precio_venta' => (float)$data['precio_venta'],
             'fecha_ingreso' => $data['fecha_ingreso'],
             'imagen' => $data['imagen'],
+            'oferta' => !empty($data['oferta']) ? 1 : 0,
+            'recargable' => !empty($data['recargable']) ? 1 : 0,
             'id_usuario' => $data['id_usuario'],
             'id_categoria' => $data['id_categoria'],
         ]);

@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS `tb_almacen` (
   `precio_venta` DECIMAL(10,2) NOT NULL,
   `fecha_ingreso` date NOT NULL,
   `imagen` varchar(255) NOT NULL DEFAULT 'producto_default.png',
+  `oferta` tinyint(1) NOT NULL DEFAULT 0,
+  `recargable` tinyint(1) NOT NULL DEFAULT 0,
   `id_usuario` int(11) NOT NULL,
   `id_categoria` int(11) NOT NULL,
   `fyh_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,

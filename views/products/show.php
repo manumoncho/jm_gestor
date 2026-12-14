@@ -36,6 +36,16 @@
                             <h5 class="font-weight-bold mb-1"><?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8'); ?></h5>
                             <p class="text-muted small mb-2"><?= htmlspecialchars($codigo, ENT_QUOTES, 'UTF-8'); ?></p>
                             <span class="badge badge-info badge-pill px-3 py-1"><?= htmlspecialchars($nombre_categoria, ENT_QUOTES, 'UTF-8'); ?></span>
+                            <?php if (!empty($oferta) || !empty($recargable)) : ?>
+                                <div class="mt-2">
+                                    <?php if (!empty($oferta)) : ?>
+                                        <span class="badge badge-danger badge-pill px-3 py-1 mr-1"><i class="fas fa-tag mr-1" aria-hidden="true"></i>Oferta</span>
+                                    <?php endif; ?>
+                                    <?php if (!empty($recargable)) : ?>
+                                        <span class="badge badge-success badge-pill px-3 py-1"><i class="fas fa-recycle mr-1" aria-hidden="true"></i>Recargable</span>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
                         </div>
                         <div class="card-footer d-flex flex-column">
                             <a href="<?= BASE_URL ?>/products/edit/<?= $id_producto ?>"
@@ -135,6 +145,24 @@
 
                                         <dt class="col-sm-4 text-muted">Descripción</dt>
                                         <dd class="col-sm-8"><?= htmlspecialchars($descripcion ?? '—', ENT_QUOTES, 'UTF-8'); ?></dd>
+
+                                        <dt class="col-sm-4 text-muted">En oferta</dt>
+                                        <dd class="col-sm-8">
+                                            <?php if (!empty($oferta)) : ?>
+                                                <span class="badge badge-danger">Sí</span>
+                                            <?php else : ?>
+                                                <span class="badge badge-secondary">No</span>
+                                            <?php endif; ?>
+                                        </dd>
+
+                                        <dt class="col-sm-4 text-muted">Recargable</dt>
+                                        <dd class="col-sm-8">
+                                            <?php if (!empty($recargable)) : ?>
+                                                <span class="badge badge-success"><i class="fas fa-recycle mr-1" aria-hidden="true"></i>Sí</span>
+                                            <?php else : ?>
+                                                <span class="badge badge-secondary">No</span>
+                                            <?php endif; ?>
+                                        </dd>
 
                                         <dt class="col-sm-4 text-muted">Fecha de ingreso</dt>
                                         <dd class="col-sm-8"><?= htmlspecialchars($fecha_ingreso, ENT_QUOTES, 'UTF-8'); ?></dd>

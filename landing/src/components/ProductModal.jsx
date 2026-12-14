@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { formatPrice } from './ProductCard.jsx';
+import RecycleIcon from './RecycleIcon.jsx';
 
 const FALLBACK_IMAGE = '/uploads/products/producto_default.png';
 
@@ -78,10 +79,28 @@ export default function ProductModal({
                 alt={product.name}
                 onError={handleImageError}
               />
+              {product.offer && (
+                <span className="offer-ribbon offer-ribbon--lg" aria-label="Producto en oferta">
+                  Oferta
+                </span>
+              )}
             </div>
 
             <div className="modal-content">
-              <span className="modal-category">{product.categoryName}</span>
+              <div className="modal-header-row">
+                <span className="modal-category">{product.categoryName}</span>
+
+                {product.refillable && (
+                  <span
+                    className="refillable-modal-tag"
+                    aria-label="Producto recargable"
+                  >
+                    <RecycleIcon className="refillable-modal-tag__icon" />
+                    <span className="refillable-modal-tag__label">Recargable</span>
+                  </span>
+                )}
+              </div>
+
               <h2>{product.name}</h2>
               <p className="modal-code">Código: {product.code}</p>
               <p className="modal-price">{formatPrice(product.price, currency)}</p>

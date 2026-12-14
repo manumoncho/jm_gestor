@@ -54,6 +54,8 @@
                                         <th class="text-center">Categoría</th>
                                         <th class="text-center">Stock</th>
                                         <th class="text-center">Precio venta</th>
+                                        <th class="text-center">Oferta</th>
+                                        <th class="text-center">Recargable</th>
                                         <th class="text-center">Acciones</th>
                                     </tr>
                                 </thead>
@@ -86,6 +88,20 @@
                                                 <td class="text-center"><?= $stock_actual; ?></td>
                                             <?php endif; ?>
                                             <td class="text-right"><?= APP_CURRENCY_SYMBOL ?> <?= htmlspecialchars($product['precio_venta'], ENT_QUOTES, 'UTF-8'); ?></td>
+                                            <td class="text-center">
+                                                <?php if (!empty($product['oferta'])) : ?>
+                                                    <span class="badge badge-danger">Sí</span>
+                                                <?php else : ?>
+                                                    <span class="badge badge-secondary">No</span>
+                                                <?php endif; ?>
+                                            </td>
+                                            <td class="text-center">
+                                                <?php if (!empty($product['recargable'])) : ?>
+                                                    <span class="badge badge-success"><i class="fas fa-recycle mr-1" aria-hidden="true"></i>Sí</span>
+                                                <?php else : ?>
+                                                    <span class="badge badge-secondary">No</span>
+                                                <?php endif; ?>
+                                            </td>
                                             <td class="text-center">
                                                 <div class="btn-group btn-group-actions">
                                                     <a href="<?= BASE_URL ?>/products/show/<?= $id_producto ?>"

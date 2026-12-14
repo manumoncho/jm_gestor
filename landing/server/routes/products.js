@@ -16,6 +16,8 @@ function formatProduct(row) {
     price: Number(row.precio_venta),
     stock,
     available: stock > 0,
+    offer: Boolean(row.oferta),
+    refillable: Boolean(row.recargable),
     image: safeImage,
     imageUrl: `/uploads/products/${encodeURIComponent(safeImage)}`,
     categoryId: Number(row.id_categoria),
@@ -70,6 +72,8 @@ router.get('/', async (req, res, next) => {
          p.precio_venta,
          p.stock,
          p.imagen,
+         p.oferta,
+         p.recargable,
          p.id_categoria,
          c.nombre_categoria
        FROM tb_almacen p
@@ -110,6 +114,8 @@ router.get('/code/:code', async (req, res, next) => {
          p.precio_venta,
          p.stock,
          p.imagen,
+         p.oferta,
+         p.recargable,
          p.id_categoria,
          c.nombre_categoria
        FROM tb_almacen p
@@ -152,6 +158,8 @@ router.get('/:id', async (req, res, next) => {
          p.precio_venta,
          p.stock,
          p.imagen,
+         p.oferta,
+         p.recargable,
          p.id_categoria,
          c.nombre_categoria
        FROM tb_almacen p

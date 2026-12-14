@@ -124,6 +124,28 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-md-0">
+                                            <div class="custom-control custom-switch">
+                                                <input type="checkbox" class="custom-control-input" id="oferta" name="oferta" value="1"
+                                                    <?= !empty($oferta) ? 'checked' : ''; ?>>
+                                                <label class="custom-control-label" for="oferta">Producto en oferta</label>
+                                            </div>
+                                            <small class="text-muted">Muestra el listón de Oferta en la landing.</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-0">
+                                            <div class="custom-control custom-switch">
+                                                <input type="checkbox" class="custom-control-input" id="recargable" name="recargable" value="1"
+                                                    <?= !empty($recargable) ? 'checked' : ''; ?>>
+                                                <label class="custom-control-label" for="recargable">Producto recargable</label>
+                                            </div>
+                                            <small class="text-muted">Muestra el indicador Recargable en la landing.</small>
+                                        </div>
+                                    </div>
+                                </div>
                             </div><!-- /.card-body -->
                         </div><!-- /.card -->
 

@@ -1,4 +1,5 @@
 import { getProductUrl } from '../utils/router.js';
+import RecycleIcon from './RecycleIcon.jsx';
 
 const FALLBACK_IMAGE = '/uploads/products/producto_default.png';
 
@@ -42,6 +43,22 @@ export default function ProductCard({ product, currency, onSelect }) {
             onError={handleImageError}
           />
           <span className="product-card__category">{product.categoryName}</span>
+
+          {product.offer && (
+            <span className="offer-ribbon" aria-label="Producto en oferta">
+              Oferta
+            </span>
+          )}
+
+          {product.refillable && (
+            <span
+              className="refillable-badge"
+              title="Recargable"
+              aria-label="Producto recargable"
+            >
+              <RecycleIcon className="refillable-badge__icon" />
+            </span>
+          )}
         </div>
 
         <div className="product-card__body">

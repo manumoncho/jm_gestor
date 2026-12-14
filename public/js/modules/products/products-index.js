@@ -15,13 +15,13 @@ $(document).ready(function () {
             buttons: [{
                 text: 'Copiar',
                 extend: 'copy',
-                exportOptions: {columns: [0, 2, 3, 4, 5, 6]}
+                exportOptions: {columns: [0, 2, 3, 4, 5, 6, 7, 8]}
             }, {
                 extend: 'pdf',
                 title: 'Productos - Sistema de Ventas',
                 filename: 'productos_' + new Date().toISOString().slice(0, 10),
                 pageSize: 'LETTER',
-                exportOptions: {columns: [0, 2, 3, 4, 5, 6]},
+                exportOptions: {columns: [0, 2, 3, 4, 5, 6, 7, 8]},
                 customize: function (doc) {
                     doc.defaultStyle.fontSize = 10;
                     doc.styles.tableHeader.fontSize = 11;
@@ -73,16 +73,16 @@ $(document).ready(function () {
                 title: 'Productos - Sistema de Ventas',
                 messageTop: 'Registro de productos del sistema',
                 messageBottom: 'Documento generado el ' + new Date().toLocaleDateString('es-BO'),
-                exportOptions: {columns: [0, 2, 3, 4, 5, 6]}
+                exportOptions: {columns: [0, 2, 3, 4, 5, 6, 7, 8]}
             }, {
                 extend: 'csv',
-                exportOptions: {columns: [0, 2, 3, 4, 5, 6]}
+                exportOptions: {columns: [0, 2, 3, 4, 5, 6, 7, 8]}
             }, {
                 extend: 'print',
                 text: 'Imprimir',
                 title: 'Productos - Sistema de Ventas',
                 messageTop: 'Reporte generado el ' + new Date().toLocaleDateString('es-BO'),
-                exportOptions: {columns: [0, 2, 3, 4, 5, 6]},
+                exportOptions: {columns: [0, 2, 3, 4, 5, 6, 7, 8]},
                 customize: function (win) {
                     $(win.document.body).find('table')
                         .addClass('table-striped')

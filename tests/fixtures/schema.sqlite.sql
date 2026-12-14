@@ -83,6 +83,8 @@ CREATE TABLE IF NOT EXISTS tb_almacen (
     precio_venta        NUMERIC NOT NULL,
     fecha_ingreso       TEXT    NOT NULL,
     imagen              TEXT    NOT NULL DEFAULT 'producto_default.png',
+    oferta              INTEGER NOT NULL DEFAULT 0,
+    recargable          INTEGER NOT NULL DEFAULT 0,
     id_usuario          INTEGER NOT NULL,
     id_categoria        INTEGER NOT NULL,
     fyh_creacion        TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,

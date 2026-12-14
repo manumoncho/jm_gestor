@@ -64,6 +64,8 @@ class ProductController extends Controller
         $precio_compra = $_POST['precio_compra'] ?? '';
         $precio_venta = $_POST['precio_venta'] ?? '';
         $fecha_ingreso = trim($_POST['fecha_ingreso'] ?? '');
+        $oferta = !empty($_POST['oferta']) ? 1 : 0;
+        $recargable = !empty($_POST['recargable']) ? 1 : 0;
 
         if ($nombre === '' || $id_categoria <= 0 || $stock === '' || $precio_compra === '' || $precio_venta === '' || $fecha_ingreso === '') {
             $this->flash('Los campos Nombre, Categoría, Stock, Precios y Fecha son obligatorios.', 'error');
@@ -116,6 +118,8 @@ class ProductController extends Controller
             'precio_venta' => $precio_venta,
             'fecha_ingreso' => $fecha_ingreso,
             'imagen' => $imagen,
+            'oferta' => $oferta,
+            'recargable' => $recargable,
             'id_usuario' => $id_usuario,
             'id_categoria' => $id_categoria,
         ]);
@@ -133,6 +137,8 @@ class ProductController extends Controller
                     'stock' => $stock,
                     'precio_compra' => $precio_compra,
                     'precio_venta' => $precio_venta,
+                    'oferta' => (bool)$oferta,
+                    'recargable' => (bool)$recargable,
                 ]
             );
             $this->flash('El producto se registró exitosamente.', 'success');
@@ -182,6 +188,8 @@ class ProductController extends Controller
                 'precio_venta' => $product['precio_venta'],
                 'fecha_ingreso' => $product['fecha_ingreso'],
                 'imagen' => $product['imagen'],
+                'oferta' => !empty($product['oferta']),
+                'recargable' => !empty($product['recargable']),
                 'fyh_creacion' => $product['fyh_creacion'],
                 'fyh_actualizacion' => $product['fyh_actualizacion'],
                 'nombre_categoria' => $product['nombre_categoria'] ?? '—',
@@ -229,6 +237,8 @@ class ProductController extends Controller
                 'precio_venta' => $product['precio_venta'],
                 'fecha_ingreso' => $product['fecha_ingreso'],
                 'imagen' => $product['imagen'],
+                'oferta' => !empty($product['oferta']),
+                'recargable' => !empty($product['recargable']),
                 'id_categoria' => (int)$product['id_categoria'],
                 'categories' => $categoryModel->all(),
                 'email_sesion' => Auth::user()['email'] ?? '',
@@ -256,6 +266,8 @@ class ProductController extends Controller
         $precio_compra = $_POST['precio_compra'] ?? '';
         $precio_venta = $_POST['precio_venta'] ?? '';
         $fecha_ingreso = trim($_POST['fecha_ingreso'] ?? '');
+        $oferta = !empty($_POST['oferta']) ? 1 : 0;
+        $recargable = !empty($_POST['recargable']) ? 1 : 0;
         $image_text = trim($_POST['image_text'] ?? 'producto_default.png');
 
         if ($id_producto <= 0 || $nombre === '' || $id_categoria <= 0 || $stock === '' || $precio_compra === '' || $precio_venta === '' || $fecha_ingreso === '') {
@@ -296,6 +308,8 @@ class ProductController extends Controller
             'precio_venta' => $precio_venta,
             'fecha_ingreso' => $fecha_ingreso,
             'imagen' => $imagen,
+            'oferta' => $oferta,
+            'recargable' => $recargable,
             'id_usuario' => $id_usuario,
             'id_categoria' => $id_categoria,
         ])) {

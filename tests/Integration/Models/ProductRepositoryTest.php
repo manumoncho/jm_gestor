@@ -97,6 +97,36 @@ final class ProductRepositoryTest extends TestCase
         $this->assertNull($row['stock_maximo']);
     }
 
+    public function test_createProduct_defaults_oferta_and_recargable_to_zero(): void
+    {
+        $id = $this->createProduct();
+
+        $row = $this->product->find($id);
+        $this->assertSame(0, (int)$row['oferta']);
+        $this->assertSame(0, (int)$row['recargable']);
+    }
+
+    public function test_createProduct_and_updateProduct_persist_oferta_and_recargable(): void
+    {
+        $id = $this->createProduct([
+            'oferta' => 1,
+            'recargable' => 1,
+        ]);
+
+        $created = $this->product->find($id);
+        $this->assertSame(1, (int)$created['oferta']);
+        $this->assertSame(1, (int)$created['recargable']);
+
+        $this->product->updateProduct($id, $this->productData([
+            'oferta' => 0,
+            'recargable' => 1,
+        ]));
+
+        $updated = $this->product->find($id);
+        $this->assertSame(0, (int)$updated['oferta']);
+        $this->assertSame(1, (int)$updated['recargable']);
+    }
+
     // -------------------------------------------------------------------------
     // findWithCategory
     // -------------------------------------------------------------------------
