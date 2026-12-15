@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\ActivityLogController;
+use App\Controllers\BillingConfigController;
 use App\Controllers\InventoryController;
 use App\Controllers\ReportController;
 use App\Controllers\AuthController;
@@ -135,6 +136,11 @@ $router->post('/sales/delete',      [SaleController::class, 'destroy'],        [
 // Rutas del módulo activity-log (solo Administrador)
 $router->get('/activity-log',           [ActivityLogController::class, 'index'], ['auth', 'can:view_activity_log']);
 $router->get('/activity-log/show/{id}', [ActivityLogController::class, 'show'],  ['auth', 'can:view_activity_log']);
+
+// Rutas de configuración de facturación (solo Administrador / permiso manage_billing)
+$router->get('/billing-config',         [BillingConfigController::class, 'index'],   ['auth', 'can:manage_billing']);
+$router->post('/billing-config/update', [BillingConfigController::class, 'update'],  ['auth', 'can:manage_billing']);
+$router->get('/billing-config/preview', [BillingConfigController::class, 'preview'], ['auth', 'can:manage_billing']);
 
 // Rutas del módulo inventario (solo Administrador)
 $router->get('/inventory',              [InventoryController::class, 'index'],           ['auth', 'can:manage_inventory']);

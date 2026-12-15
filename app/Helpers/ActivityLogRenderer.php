@@ -37,8 +37,24 @@ class ActivityLogRenderer
         'precio_unitario'  => 'Precio unitario',
         'subtotal'         => 'Subtotal',
         // exports
-        'formato'          => 'Formato',
-        'filas'            => 'Filas exportadas',
+        'formato'               => 'Formato',
+        'filas'                 => 'Filas exportadas',
+        // billing config
+        'razon_social'          => 'Razón social',
+        'cuit_nit'              => 'CUIT / NIT',
+        'condicion_iva'         => 'Condición frente al IVA',
+        'direccion'             => 'Dirección',
+        'telefonos'             => 'Teléfonos',
+        'ciudad_pais'           => 'Ciudad / País',
+        'titulo_documento'      => 'Título del documento',
+        'subtitulo_copia'       => 'Subtítulo / Copia',
+        'nro_autorizacion'      => 'Nro. de autorización',
+        'etiqueta_doc_cliente'  => 'Etiqueta doc. cliente',
+        'leyenda_legal'         => 'Leyenda legal',
+        'mensaje_pie'           => 'Mensaje de pie',
+        'mostrar_qr'            => 'Mostrar código QR',
+        'mostrar_monto_literal' => 'Mostrar monto en letras',
+        'logo'                  => 'Logo',
     ];
 
     public static function label(string $key): string

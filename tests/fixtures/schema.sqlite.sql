@@ -153,3 +153,25 @@ CREATE TABLE IF NOT EXISTS tb_rol_permiso (
   FOREIGN KEY (id_rol)     REFERENCES tb_roles(id_rol)     ON DELETE CASCADE,
   FOREIGN KEY (id_permiso) REFERENCES tb_permisos(id_permiso) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS tb_config_facturacion (
+  id_config             INTEGER PRIMARY KEY,
+  razon_social          TEXT    NOT NULL,
+  cuit_nit              TEXT    DEFAULT NULL,
+  condicion_iva         TEXT    DEFAULT NULL,
+  direccion             TEXT    DEFAULT NULL,
+  telefonos             TEXT    DEFAULT NULL,
+  ciudad_pais           TEXT    DEFAULT NULL,
+  email                 TEXT    DEFAULT NULL,
+  logo                  TEXT    NOT NULL DEFAULT '',
+  titulo_documento      TEXT    NOT NULL DEFAULT 'COMPROBANTE DE VENTA',
+  subtitulo_copia       TEXT    DEFAULT 'ORIGINAL',
+  nro_autorizacion      TEXT    DEFAULT NULL,
+  etiqueta_doc_cliente  TEXT    NOT NULL DEFAULT 'DNI/CUIT',
+  leyenda_legal         TEXT    DEFAULT NULL,
+  mensaje_pie           TEXT    DEFAULT NULL,
+  mostrar_qr            INTEGER NOT NULL DEFAULT 1,
+  mostrar_monto_literal INTEGER NOT NULL DEFAULT 1,
+  fyh_creacion          TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fyh_actualizacion     TEXT    DEFAULT NULL
+);

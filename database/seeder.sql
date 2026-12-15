@@ -47,7 +47,8 @@ INSERT INTO `tb_permisos` (`clave`, `descripcion`, `modulo`) VALUES
 ('view_top_products_report', 'Ver reporte de top productos',             'reportes'),
 ('view_clients_report',      'Ver reporte de clientes',                  'reportes'),
 ('view_activity_log',        'Ver log de actividad',                     'auditoria'),
-('manage_inventory',         'Ajustar inventario',                       'inventario');
+('manage_inventory',         'Ajustar inventario',                       'inventario'),
+('manage_billing',           'Configurar estructura de facturación',     'configuracion');
 
 -- -------------------------------------------------------------
 -- tb_rol_permiso — Administrador (todos los permisos, incluyendo is_superadmin)
@@ -86,6 +87,19 @@ FROM `tb_roles` r JOIN `tb_permisos` p ON p.clave IN (
     'view_purchases', 'manage_purchases'
 )
 WHERE r.rol = 'Comprador';
+
+-- -------------------------------------------------------------
+-- tb_config_facturacion (valores iniciales JyM Limpieza)
+-- -------------------------------------------------------------
+INSERT INTO `tb_config_facturacion` (
+  `id_config`, `razon_social`, `direccion`, `ciudad_pais`,
+  `titulo_documento`, `subtitulo_copia`, `etiqueta_doc_cliente`,
+  `leyenda_legal`, `mensaje_pie`, `mostrar_qr`, `mostrar_monto_literal`
+) VALUES (
+  1, 'JyM Limpieza', 'Sargento Cabral', 'San Salvador de Jujuy - Argentina',
+  'COMPROBANTE DE VENTA', 'ORIGINAL', 'DNI/CUIT',
+  'Documento no válido como factura fiscal.', 'Gracias por su preferencia', 1, 1
+);
 
 -- -------------------------------------------------------------
 -- tb_categorias

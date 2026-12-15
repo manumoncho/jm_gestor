@@ -57,6 +57,8 @@ cache/
 public/uploads/products/*
 !public/uploads/products/.gitkeep
 !public/uploads/products/producto_default.png
+public/uploads/company/*
+!public/uploads/company/.gitkeep
 
 # Archivos de respaldo de base de datos (excepto el inicial)
 *.sql.backup

@@ -6,6 +6,7 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Helpers\InvoicePdf;
 use App\Models\ActivityLog;
+use App\Models\BillingConfig;
 use App\Models\CartItem;
 use App\Models\Client;
 use App\Models\Product;
@@ -330,8 +331,9 @@ class SaleController extends Controller
 
         $totals = $saleModel->computeInvoiceTotals($sale['items']);
         $vendedor = Auth::user()['nombres'] ?? '';
+        $billingConfig = (new BillingConfig())->getConfig();
 
-        InvoicePdf::generate($sale, $totals, $vendedor, $id);
+        InvoicePdf::generate($sale, $totals, $vendedor, $id, $billingConfig);
     }
 
     /**

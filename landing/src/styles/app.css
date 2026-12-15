@@ -70,6 +70,17 @@ body {
   letter-spacing: -0.02em;
   color: var(--primary);
   text-decoration: none;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.brand:active {
+  transform: scale(0.97);
 }
 
 .nav-links {
@@ -79,6 +90,7 @@ body {
 }
 
 .nav-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -88,12 +100,37 @@ body {
   font-size: 0.92rem;
   font-weight: 500;
   border-radius: 8px;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
   color: var(--primary);
   background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav-links a:active {
+  transform: scale(0.97);
 }
 
 /* Hero (compacto en mobile) */
@@ -142,7 +179,12 @@ body {
   font-size: 0.95rem;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.14s ease,
+    box-shadow 0.16s ease;
 }
 
 .btn-primary {
@@ -154,11 +196,20 @@ body {
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
 }
 
 .btn-primary:disabled {
   opacity: 0.65;
   cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -171,6 +222,7 @@ body {
 .btn-secondary:focus-visible {
   border-color: var(--primary);
   background: var(--primary-soft);
+  transform: translateY(-1px);
 }
 
 .btn-full {
@@ -248,6 +300,21 @@ body {
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.14s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pill:active {
+  transform: scale(0.96);
 }
 
 .pill.is-active {
@@ -268,11 +335,14 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .product-card:active {
-  transform: scale(0.99);
+  transform: scale(0.985);
 }
 
 .product-card__link {
@@ -295,6 +365,12 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card__link:hover .product-card__media img,
+.product-card__link:focus-visible .product-card__media img {
+  transform: scale(1.04);
 }
 
 .product-card__category {
@@ -479,6 +555,13 @@ body {
   font-weight: 600;
   color: var(--primary);
   white-space: nowrap;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.product-card__link:hover .product-card__cta,
+.product-card__link:focus-visible .product-card__cta {
+  color: var(--primary-hover);
+  transform: translateX(3px);
 }
 
 /* States */
@@ -497,21 +580,61 @@ body {
   font-size: 0.92rem;
 }
 
-/* Modal: bottom-sheet en mobile */
+/* Modal: bottom-sheet en mobile con botón cerrar por fuera encima */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.62);
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  animation: modalBackdropIn 0.16s ease-out both;
+}
+
+.modal-shell {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  animation: modalSheetIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  margin-right: 0.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  background: #f1f5f9;
+  transform: scale(1.06);
+}
+
+.modal-close:active {
+  transform: scale(0.95);
 }
 
 .modal-card {
   position: relative;
   width: 100%;
-  max-height: 92dvh;
+  max-height: calc(92dvh - 54px);
   overflow-y: auto;
   background: var(--surface);
   border-radius: 20px 20px 0 0;
@@ -527,27 +650,84 @@ body {
   margin: 0 auto 0.85rem;
 }
 
-.modal-close {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.75rem;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: none;
+.modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.25rem 1rem;
+  color: var(--muted);
+  animation: modalContentIn 0.16s ease-out both;
+}
+
+.modal-loading p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.modal-spinner {
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
-  background: #f1f5f9;
-  font-size: 1.45rem;
-  line-height: 1;
-  color: var(--text);
-  cursor: pointer;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  animation: modalSpin 0.65s linear infinite;
 }
 
 .modal-grid {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+  animation: modalContentIn 0.18s ease-out both;
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .modal-media {
@@ -587,6 +767,48 @@ body {
   font-size: 0.85rem;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.modal-description-box {
+  padding: 0.7rem 0;
+  margin: 0 0 0.9rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-description {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.modal-description.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.modal-description-toggle {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.modal-description-toggle:hover,
+.modal-description-toggle:focus-visible {
+  color: var(--primary-hover);
+  text-decoration: underline;
 }
 
 .modal-price {
@@ -723,6 +945,7 @@ body {
 
   .product-card:hover {
     transform: translateY(-2px);
+    border-color: #cbd5e1;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
 
@@ -748,8 +971,17 @@ body {
     padding: 1.5rem;
   }
 
-  .modal-card {
+  .modal-shell {
     width: min(680px, 100%);
+    animation: modalPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .modal-close {
+    margin-right: 0;
+  }
+
+  .modal-card {
+    max-height: calc(90dvh - 54px);
     border-radius: 16px;
     padding: 1.5rem;
   }
@@ -763,6 +995,16 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     align-items: center;
+  }
+
+  .modal-description {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .modal-description-toggle {
+    display: none;
   }
 
   .modal-back-btn {

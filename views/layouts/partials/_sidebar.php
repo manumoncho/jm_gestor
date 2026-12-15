@@ -35,6 +35,9 @@ $salesActive = str_starts_with($_currentPath, '/sales');
 // — Módulo Activity Log —
 $activityLogActive = str_starts_with($_currentPath, '/activity-log');
 
+// — Módulo Configuración de Facturación —
+$billingConfigActive = str_starts_with($_currentPath, '/billing-config');
+
 // — Módulo Inventario —
 $inventoryActive = str_starts_with($_currentPath, '/inventory');
 
@@ -71,37 +74,48 @@ $link = fn(bool $on) => $on ? ' active' : '';
                     </a>
                 </li>
 
-                <?php if ($isAdmin): ?>
+                <?php if ($isAdmin || ($can['manage_billing'] ?? false)): ?>
                     <!-- SECCIÓN: Administración -->
                     <li class="nav-header">ADMINISTRACIÓN</li>
 
-                    <li class="nav-item">
-                        <a href="<?= BASE_URL ?>/users" class="nav-link<?= $link($usersActive) ?>">
-                            <i class="nav-icon fas fa-users"></i>
-                            <p>Usuarios</p>
-                        </a>
-                    </li>
+                    <?php if ($isAdmin): ?>
+                        <li class="nav-item">
+                            <a href="<?= BASE_URL ?>/users" class="nav-link<?= $link($usersActive) ?>">
+                                <i class="nav-icon fas fa-users"></i>
+                                <p>Usuarios</p>
+                            </a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a href="<?= BASE_URL ?>/roles" class="nav-link<?= $link($rolesActive) ?>">
-                            <i class="nav-icon fas fa-address-card"></i>
-                            <p>Roles</p>
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            <a href="<?= BASE_URL ?>/roles" class="nav-link<?= $link($rolesActive) ?>">
+                                <i class="nav-icon fas fa-address-card"></i>
+                                <p>Roles</p>
+                            </a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a href="<?= BASE_URL ?>/permissions" class="nav-link<?= $link($permissionsActive) ?>">
-                            <i class="nav-icon fas fa-key"></i>
-                            <p>Permisos</p>
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            <a href="<?= BASE_URL ?>/permissions" class="nav-link<?= $link($permissionsActive) ?>">
+                                <i class="nav-icon fas fa-key"></i>
+                                <p>Permisos</p>
+                            </a>
+                        </li>
 
-                    <li class="nav-item">
-                        <a href="<?= BASE_URL ?>/activity-log" class="nav-link<?= $link($activityLogActive) ?>">
-                            <i class="nav-icon fas fa-history"></i>
-                            <p>Auditoría</p>
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            <a href="<?= BASE_URL ?>/activity-log" class="nav-link<?= $link($activityLogActive) ?>">
+                                <i class="nav-icon fas fa-history"></i>
+                                <p>Auditoría</p>
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php if ($can['manage_billing'] ?? false): ?>
+                        <li class="nav-item">
+                            <a href="<?= BASE_URL ?>/billing-config" class="nav-link<?= $link($billingConfigActive) ?>">
+                                <i class="nav-icon fas fa-file-invoice"></i>
+                                <p>Facturación</p>
+                            </a>
+                        </li>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <?php if ($isAdmin || $isBuyer || $isSeller): ?>

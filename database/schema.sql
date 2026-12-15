@@ -234,6 +234,32 @@ CREATE TABLE IF NOT EXISTS `tb_rol_permiso` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
+-- Tabla: tb_config_facturacion (configuración única de comprobante de venta)
+-- --------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `tb_config_facturacion` (
+  `id_config`             INT(11)      NOT NULL,
+  `razon_social`          VARCHAR(150) NOT NULL,
+  `cuit_nit`              VARCHAR(50)  DEFAULT NULL,
+  `condicion_iva`         VARCHAR(100) DEFAULT NULL,
+  `direccion`             VARCHAR(255) DEFAULT NULL,
+  `telefonos`             VARCHAR(100) DEFAULT NULL,
+  `ciudad_pais`           VARCHAR(120) DEFAULT NULL,
+  `email`                 VARCHAR(150) DEFAULT NULL,
+  `logo`                  VARCHAR(255) NOT NULL DEFAULT '',
+  `titulo_documento`      VARCHAR(80)  NOT NULL DEFAULT 'COMPROBANTE DE VENTA',
+  `subtitulo_copia`       VARCHAR(100) DEFAULT 'ORIGINAL',
+  `nro_autorizacion`      VARCHAR(80)  DEFAULT NULL,
+  `etiqueta_doc_cliente`  VARCHAR(30)  NOT NULL DEFAULT 'DNI/CUIT',
+  `leyenda_legal`         TEXT         DEFAULT NULL,
+  `mensaje_pie`           VARCHAR(255) DEFAULT NULL,
+  `mostrar_qr`            TINYINT(1)   NOT NULL DEFAULT 1,
+  `mostrar_monto_literal` TINYINT(1)   NOT NULL DEFAULT 1,
+  `fyh_creacion`          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `fyh_actualizacion`     DATETIME     DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_config`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
 -- Restricciones (Foreign Keys)
 -- --------------------------------------------------------
 ALTER TABLE `tb_almacen`

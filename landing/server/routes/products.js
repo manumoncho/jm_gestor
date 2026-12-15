@@ -4,6 +4,14 @@ import pool from '../db.js';
 
 const router = Router();
 
+function formatProductName(rawName) {
+  const name = String(rawName || '').trim();
+  const dashIndex = name.indexOf('-');
+  if (dashIndex === -1) return name;
+  const afterDash = name.slice(dashIndex + 1).trim();
+  return afterDash || name;
+}
+
 function formatProduct(row) {
   const safeImage = path.basename(row.imagen || 'producto_default.png');
   const stock = Number(row.stock);
@@ -11,7 +19,7 @@ function formatProduct(row) {
   return {
     id: Number(row.id_producto),
     code: row.codigo,
-    name: row.nombre,
+    name: formatProductName(row.nombre),
     description: row.descripcion || '',
     price: Number(row.precio_venta),
     stock,
